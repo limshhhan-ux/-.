@@ -1,0 +1,9 @@
+Suan Signature Ming is a subset of PMingI.U 8.10 (新一細明體), by Ichitenfont and the contributors credited in the original. It is licensed under the IPA Font License Agreement v1.0. See Ming-license.txt.
+Original source and full font: https://github.com/ichitenfont/I.Ming/blob/master/8.10/PMingI.U-8.10.ttf
+Original Git blob: 9618cdebed70d01b00e04f5722ca76e884c2e88d
+This derivative retains U+6797, U+8212 and U+6DB5. FontTools removed unused glyphs, layout features and hinting, changed the family name to Suan Signature Ming and encoded the result as WOFF2.
+To restore the original, download PMingI.U-8.10.ttf from that link and point the Chinese signature @font-face in style.css to the original file with format("truetype").
+
+Bodoni Moda is supplied under the SIL Open Font License 1.1. See Bodoni-license.txt.
+Upstream: https://github.com/google/fonts/tree/main/ofl/bodonimoda
+The WOFF2 file is the unmodified Fontsource Latin 400 normal variant. The page first uses the local Bodoni MT or Bodoni 72 face when available.

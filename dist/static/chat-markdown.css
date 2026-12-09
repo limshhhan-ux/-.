@@ -1,0 +1,31 @@
+/* 主聊天与悬浮聊天共用；只排版回复内容，不影响介绍栏、作品列表或用户原文。 */
+.is-assistant .message-text { white-space: normal; }
+.message.is-assistant { min-width: 0; }
+.chat-markdown { color: var(--ink); line-height: 1.75; white-space: normal; overflow-wrap: anywhere; }
+.chat-markdown p { margin: 0 0 .7em; }
+.chat-markdown strong { color: var(--brown); font-weight: 700; }
+.chat-markdown ul, .chat-markdown ol { margin: .6em 0 .75em; padding-left: 1.5em; }
+.chat-markdown ul { list-style-type: disc; }
+.chat-markdown ol { list-style-type: decimal; }
+.chat-markdown li + li { margin-top: .3em; }
+.chat-markdown li::marker { color: var(--muted); }
+.chat-markdown li > p { margin-bottom: .35em; }
+.chat-markdown li > ul, .chat-markdown li > ol { margin-block: .35em; }
+.chat-markdown h1, .chat-markdown h2, .chat-markdown h3,
+.chat-markdown h4, .chat-markdown h5, .chat-markdown h6 {
+  margin: .8em 0 .4em; color: var(--brown); font: 650 1.05em/1.55 var(--sans);
+}
+.chat-markdown h1, .chat-markdown h2 { font-size: 1.12em; }
+.chat-markdown a[href] { color: #7b4d46; text-decoration: underline; text-underline-offset: 3px; }
+.chat-markdown a[href]:hover { text-decoration-thickness: 2px; }
+.chat-markdown blockquote { margin: .65em 0; padding-left: .85em; border-left: 2px solid var(--line); color: var(--muted); }
+.chat-markdown code { padding: .1em .3em; border-radius: 3px; background: #4a352d0c; font: .9em/1.6 ui-monospace, Consolas, monospace; white-space: break-spaces; }
+.chat-markdown pre { max-width: 100%; margin: .7em 0; padding: .7em .8em; overflow-x: auto; border: 1px solid var(--hairline); border-radius: 4px; background: #eee8df; }
+.chat-markdown pre code { padding: 0; background: none; white-space: pre; overflow-wrap: normal; }
+.chat-markdown table { display: block; max-width: 100%; margin: .7em 0; overflow-x: auto; border-collapse: collapse; font-size: .94em; }
+.chat-markdown th, .chat-markdown td { padding: .35em .6em; border: 1px solid var(--hairline); vertical-align: top; text-align: left; }
+.chat-markdown th { color: var(--brown); font-weight: 650; }
+.chat-markdown hr { margin: .9em 0; border: 0; border-top: 1px solid var(--hairline); }
+.chat-markdown > :first-child { margin-top: 0; }
+.chat-markdown > :last-child, .chat-markdown li > :last-child, .chat-markdown blockquote > :last-child { margin-bottom: 0; }
+.chat-greeting .message-text > p + p { margin-top: .25em; }

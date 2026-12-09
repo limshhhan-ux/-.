@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="走进大蒜的桌面，看看网页、工作流、视频与写作，也可以和小蒜瓣聊聊天。">
+  <title>Suan 的桌面 · 个人作品集</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" as="image" type="image/png" href="/media/escalator.png">
+  <link rel="stylesheet" href="/static/floating.css">
+  <link rel="stylesheet" href="/static/chat-markdown.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/desktop.css">
+  <link rel="stylesheet" href="/chat.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-locked="true">
+  <section id="lock-screen" class="lock-screen" aria-label="Shuhan Lin 的桌面锁屏">
+    <div class="lock-clock"><p id="lock-date"></p><time id="lock-time"></time><span class="lock-location">中国 · 北京</span></div>
+    <div class="lock-profile">
+      <span class="portrait-crop profile-avatar"><img src="/media/shuhan-portrait.jpg" alt="林舒涵的侧脸" width="1216" height="810"></span>
+      <div class="lock-names"><h1 class="identity-en" lang="en">Shuhan LIN</h1><p class="identity-zh" lang="zh-Hant">林舒涵</p></div>
+      <button id="unlock-button" type="button">解锁</button>
+    </div>
+  </section>
+  <main id="desktop" class="desktop" inert>
+    <header class="menu-bar">
+      <div class="menu-left"><button id="desktop-button" class="menu-brand" aria-label="显示桌面"><span class="suan-mark" aria-hidden="true">s.</span><strong>Suan</strong></button><span id="active-app-label">桌面</span></div>
+      <div class="menu-right"><span class="assistant-menu-slot" aria-hidden="true"></span><button id="lock-button" class="menu-button" aria-label="锁定桌面" title="锁定桌面"></button><span class="menu-clock"><span class="menu-place">北京</span><time id="menu-time"></time></span></div>
+    </header>
+    <section class="desktop-scene" aria-label="个人桌面">
+      <div class="desktop-welcome">
+        <h1 class="welcome-name identity-en" lang="en">Shuhan LIN</h1>
+        <div class="welcome-details">
+          <p class="welcome-chinese identity-zh" lang="zh-Hant">林舒涵</p>
+          <div class="desktop-socials" aria-label="社交账号">
+            <button id="wechat-social" type="button" aria-label="微信联系方式" aria-haspopup="dialog" aria-controls="social-dialog"></button>
+            <a id="instagram-social" aria-label="在 Instagram 查看 @limshhhan" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div id="window-layer" class="window-layer"></div>
+    <nav id="dock" class="dock" aria-label="桌面应用"></nav>
+    <aside id="floating-assistant" data-state="full" data-welcome-dismissed="true" aria-label="小蒜瓣快捷问答">
+      <p data-assistant-welcome role="status" hidden>hi，有什么想了解的，我负责答疑噢~</p>
+      <button type="button" data-assistant-handle aria-expanded="false" aria-controls="quick-chat" aria-label="打开小蒜瓣聊天；双击进入 Message">
+        <span data-assistant-icon aria-hidden="true"></span><span data-assistant-label>小蒜瓣</span>
+      </button>
+      <section id="quick-chat" class="floating-panel" role="dialog" aria-modal="false" aria-labelledby="quick-chat-title" hidden>
+        <header class="floating-panel-header"><h2 id="quick-chat-title">小蒜瓣</h2><div class="floating-panel-actions"><button type="button" data-chat-new title="新对话" aria-label="新对话">＋</button><button type="button" data-floating-main>打开主对话</button><button type="button" data-floating-close aria-label="关闭快捷聊天">×</button></div></header>
+        <div data-chat-view="floating"></div>
+      </section>
+    </aside>
+  </main>
+  <template id="chat-view-template">
+    <div class="chat-scroller" data-chat-scroller tabindex="0" aria-label="对话记录"><div class="message-list" data-chat-messages role="log" aria-live="off"></div></div>
+    <div class="chat-suggestions" data-chat-suggestions aria-label="试着问问"><button type="button" data-chat-prompt="可以简单介绍一下大蒜吗？">个人介绍</button><button type="button" data-chat-prompt="大蒜有哪些实习经历和作品集项目？">实习与作品</button><button type="button" data-chat-prompt="大蒜在找哪些岗位？是不是只考虑 AI 公司？">求职方向</button></div>
+    <form class="chat-form" data-chat-form><label class="visually-hidden" data-chat-input-label>输入你的问题</label><div class="composer"><textarea data-chat-input name="message" rows="1" maxlength="1000" placeholder="输入你的问题…" enterkeyhint="send" required></textarea><button type="submit" class="send-button" data-chat-submit>发送</button></div><div class="composer-note" data-chat-status></div></form>
+  </template>
+  <dialog id="photo-dialog" class="photo-dialog" aria-label="照片"><button type="button" id="photo-close" aria-label="关闭照片">×</button><figure><div class="photo-paper"><img id="photo-large" alt=""></div><figcaption id="photo-caption" hidden></figcaption></figure><div class="photo-nav"><button id="photo-previous" type="button">上一张</button><span id="photo-counter"></span><button id="photo-next" type="button">下一张</button><a id="photo-original" target="_blank" rel="noopener">查看原图</a><button id="photo-retry" type="button" hidden>重试</button></div></dialog>
+  <dialog id="certificate-dialog" aria-labelledby="certificate-title">
+    <header class="dialog-bar"><h2 id="certificate-title">项目证书</h2><div>
+      <button type="button" id="certificate-retry" hidden>重试</button><button type="button" id="certificate-zoom" aria-pressed="false">实际大小</button>
+      <button type="button" id="certificate-close" aria-label="关闭项目证书">×</button>
+    </div></header>
+    <div class="certificate-sheet" tabindex="0" aria-label="项目证书"><div class="certificate-paper"><img id="certificate-fit" alt="越南胡志明国立大学农村发展中心项目证书" width="2064" height="1500"><img id="certificate-full" alt="" aria-hidden="true" width="2064" height="1500"></div></div>
+  </dialog>
+  <dialog id="social-dialog" aria-labelledby="social-title">
+    <header class="dialog-bar"><h2 id="social-title">微信</h2><button data-close-social type="button" aria-label="关闭微信联系方式">×</button></header>
+    <div class="social-personal"><h3>个人微信</h3><strong id="social-wechat-id"></strong><button id="social-copy" type="button">复制微信号</button></div>
+    <div class="social-official"><h3>微信公众号</h3><strong id="social-official-name"></strong><img id="social-qr" width="1074" height="1431" alt="蒜说天下的完整公众号二维码"><a id="social-official-link" target="_blank" rel="noopener noreferrer">打开公众号 ↗</a></div>
+    <p id="social-status" class="copy-status" role="status"></p>
+  </dialog>
+  <dialog id="qr-dialog" aria-labelledby="qr-title">
+    <header><h2 id="qr-title">蒜说天下</h2><button id="qr-close" type="button" aria-label="关闭公众号二维码">×</button></header>
+    <img id="official-qr" width="1074" height="1431" alt="蒜说天下微信公众号的完整二维码卡片">
+    <a id="open-official-account" target="_blank" rel="noopener noreferrer">Open account</a>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div><div id="chat-announcer" class="visually-hidden" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript"><h1>Suan 的作品集</h1><p>此交互桌面需要 JavaScript。</p><a href="https://suan-portfolio.pages.dev/">查看现有作品集</a></div></noscript>
+</body>
+</html>

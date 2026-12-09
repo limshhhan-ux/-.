@@ -1,0 +1,12 @@
+{
+  "marked": {
+    "version": "18.2.1",
+    "file": "marked.esm.js",
+    "sha256": "a50776b8582685427a2c22fac542cc088b4feea18b5edba0c30ce11533d66028"
+  },
+  "dompurify": {
+    "version": "3.5.0",
+    "file": "purify.es.mjs",
+    "sha256": "7d86ceda137fff72b0726a35241e92b6edb5610349d04992b625e48ee9871244"
+  }
+}
